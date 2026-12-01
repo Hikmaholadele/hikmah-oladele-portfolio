@@ -1,9 +1,15 @@
+
 /**
  * Hikmah Oladele Portfolio
- * Lightweight portfolio interactions.
+ * Portfolio interactions:
+ * - Mobile navigation
+ * - Light / Dark mode
+ * - Scroll reveal
+ * - Active navigation
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+
   /* =========================================================
      MOBILE NAVIGATION
      ========================================================= */
@@ -17,6 +23,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       menuToggle.classList.toggle("is-active", isOpen);
       menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
     });
 
     // Close menu when a navigation link is clicked
@@ -25,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
         navLinks.classList.remove("is-open");
         menuToggle.classList.remove("is-active");
         menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
       });
     });
 
@@ -38,17 +49,64 @@ document.addEventListener("DOMContentLoaded", () => {
         navLinks.classList.remove("is-open");
         menuToggle.classList.remove("is-active");
         menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
       }
     });
 
     // Close menu with Escape
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && navLinks.classList.contains("is-open")) {
         navLinks.classList.remove("is-open");
         menuToggle.classList.remove("is-active");
         menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
         menuToggle.focus();
       }
+    });
+  }
+
+  /* =========================================================
+     LIGHT / DARK MODE
+     ========================================================= */
+
+  const themeToggle = document.getElementById("themeToggle");
+  const themeIcon = themeToggle?.querySelector(".theme-icon");
+  const root = document.documentElement;
+
+  const savedTheme = localStorage.getItem("portfolio-theme");
+
+  // Light mode is the default for first-time visitors
+  const initialTheme = savedTheme === "dark" ? "dark" : "light";
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+
+    const isDark = theme === "dark";
+
+    if (themeIcon) {
+      themeIcon.textContent = isDark ? "☀" : "☾";
+    }
+
+    if (themeToggle) {
+      const label = isDark
+        ? "Switch to light mode"
+        : "Switch to dark mode";
+
+      themeToggle.setAttribute("aria-label", label);
+      themeToggle.setAttribute("title", label);
+    }
+
+    localStorage.setItem("portfolio-theme", theme);
+  }
+
+  applyTheme(initialTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = root.getAttribute("data-theme");
+      const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+      applyTheme(nextTheme);
     });
   }
 
@@ -95,6 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
      ========================================================= */
 
   const sections = document.querySelectorAll("section[id]");
+
   const navigationLinks = document.querySelectorAll(
     '.nav-links a[href^="#"]'
   );
@@ -133,4 +192,5 @@ document.addEventListener("DOMContentLoaded", () => {
       sectionObserver.observe(section);
     });
   }
+
 });
