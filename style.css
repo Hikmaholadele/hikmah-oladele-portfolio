@@ -1007,6 +1007,119 @@ img {
   }
 }
 
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+:root[data-theme="dark"] {
+  --bg: #171421;
+  --surface: #211C2D;
+  --surface-soft: #2C2539;
+
+  --text: #F5F0F5;
+  --text-soft: #D0C6D5;
+  --text-muted: #A99CAF;
+
+  --border: #393044;
+  --border-dark: #65516D;
+
+  --black: #29213F;
+  --white: #F8F4F1;
+
+  --plum: #D7B9CB;
+  --plum-light: #E8D3E0;
+  --rose: #A9819D;
+  --taupe: #B99C85;
+  --ivory: #171421;
+}
+
+/* Dark mode header */
+
+:root[data-theme="dark"] .site-header {
+  background: rgba(23, 20, 33, 0.94);
+}
+
+:root[data-theme="dark"] .button-primary {
+  background: #D7B9CB;
+  color: #211C2D;
+}
+
+:root[data-theme="dark"] .button-primary:hover {
+  background: #E8D3E0;
+}
+
+:root[data-theme="dark"] .button-secondary {
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .button-secondary:hover {
+  background: var(--surface-soft);
+  border-color: var(--rose);
+}
+
+:root[data-theme="dark"] .contact-card {
+  background: #2C2539;
+}
+
+:root[data-theme="dark"] .contact-card .button-primary {
+  background: #F8F4F1;
+  color: #29213F;
+}
+
+:root[data-theme="dark"] .design-image.charity {
+  background: #30283A;
+}
+
+:root[data-theme="dark"] .design-image.fashion {
+  background: #393044;
+}
+
+:root[data-theme="dark"] .design-image.hotel {
+  background: #3A302F;
+}
+
+/* Theme toggle button */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-left: 24px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 21px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.theme-toggle:hover {
+  background: var(--surface-soft);
+  border-color: var(--rose);
+  transform: rotate(12deg);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .theme-toggle {
+    margin-left: auto;
+    margin-right: 18px;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    top: calc(100% + 1px);
+  }
+}
+
 /* =========================================================
    REDUCED MOTION
    ========================================================= */
